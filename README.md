@@ -33,13 +33,15 @@ You need:
 
 ## How to use it
 
-1. Get your own copy of this kit. The repo is private, so first accept the GitHub invite you were sent. Then use one of these:
-   - **Best:** on the repo's GitHub page, click **Use this template → Create a new repository**. Make it
+1. Get your own copy of this kit. Use one of these:
+   - **Easiest:** download the ZIP from
+     https://github.com/ameriguayocreativo/client-crm-starter/archive/refs/heads/main.zip
+     and unzip it into a new folder. You don't need a GitHub account for this.
+   - **Best, with a GitHub account:** on the repo's GitHub page, click **Use this template → Create a new repository**. Make it
      **private** and put it in your own account or organization. Then clone your new repo:
      ```bash
      git clone https://github.com/YOUR-ACCOUNT/YOUR-REPO.git
      ```
-   - **Without git:** on the repo page, click **Code → Download ZIP** and unzip it into a new folder.
 2. Open the folder in Claude Code:
    - **Desktop app:** start a new session and choose this folder as its working folder.
    - **CLI:** open a terminal in this folder and type `claude`.
