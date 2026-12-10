@@ -14,48 +14,54 @@ Access login, DNS), plus the security and backup steps.
 
 ---
 
-## Phase 0: Discovery (no code)
+## Phase 0: Plan your CRM (no code)
 
-**Goal:** a filled-in `CLAUDE.md` that describes this client's CRM.
+**Goal:** a filled-in `CLAUDE.md` that describes **your** CRM. Every later phase builds from it.
 
-**You do:** meet with the client and answer these questions.
-1. **Who uses it?** Staff only, or staff plus a portal for donors, clients or members?
-2. **Staff roles:** for example admin, bookkeeper and staff. Write down what each role can see and change.
-3. **Records:** which do they need? Choose from people, organizations, relationships, tasks, pipelines or journeys,
-   projects and documents. Which fields do they track today?
-4. **Where does money data live?** In QuickBooks, another accounting system, or nowhere yet?
-   - **If it's in an accounting system,** the CRM only reads from it. It never writes.
-   - **If nowhere,** the CRM records payments itself, so it needs an entry screen, edit locks and an audit log.
-5. **Legal outputs:** for example U.S. nonprofit year-end giving statements, or privacy rules such as GDPR.
-6. **Words and tone:** which words to always use, which never to use, and which languages to support.
-   Adding a language on day one is cheap; adding it later is expensive.
-7. **Web address:** for example `app.client.org` for the portal and `app.client.org/admin` for staff.
-8. **Where is the data now?** Spreadsheets, Notion, an old CRM or a phone's contacts? Get a sample export.
-9. **Who approves going live?** One named person.
+**You do:** answer these questions about your organization. Rough answers are fine. Claude asks follow-up
+questions, and you can change things later. If others on your team will use the CRM, ask them too.
+1. **Who will use it?** Only your staff, or also people outside, such as donors, clients or members, through a portal?
+2. **Staff roles:** for example admin, bookkeeper and staff. What should each role be able to see and change?
+3. **What do you keep track of?** Choose from people, organizations, how they're connected (relationships), tasks,
+   stages people move through (a pipeline or journey), projects and documents. What details do you note about each today?
+4. **Where do you record money?** In QuickBooks, another accounting system, or nowhere yet?
+   - **If it's in an accounting system,** the CRM only reads from it. It never changes your books.
+   - **If nowhere,** the CRM records payments itself, so it needs an entry screen, edit locks and a history of changes.
+5. **Anything you must produce by law?** For example, U.S. nonprofits send year-end giving statements.
+   Also note privacy rules if you have contacts in Europe (GDPR).
+6. **Words and tone:** which words should always appear, and which never? Which languages do you need?
+   Adding a language now is cheap; adding it later is expensive.
+7. **Web address:** for example `app.yourorg.org` for the portal and `app.yourorg.org/admin` for staff.
+   You need to own the domain. Phase 1 moves its settings to Cloudflare.
+8. **Where is your contact list now?** Spreadsheets, Notion, another CRM, or a phone's contacts? Find out how to
+   export it to a CSV file. You'll need that file in Phase 5.
+9. **Who approves going live?** Name one person. Nothing is published until they say so.
 
-Then copy `CLAUDE.template.md` to `CLAUDE.md` and fill in every `[bracket]`.
+You don't have to fill in `CLAUDE.md` by hand. Paste the prompt below, answer Claude's questions, and it writes the file for you.
 
 **Prompt:**
 ```
-Read CLAUDE.md. Point out anything unclear, contradictory or missing that would block the build
-(roles, source of truth for money, portal or not, languages, domain). Ask me questions; don't write code yet.
+Phase 0. Interview me about my organization using the nine questions in PLAYBOOK.md Phase 0, one or two
+at a time, in plain words. Then copy CLAUDE.template.md to CLAUDE.md, fill in every [bracket] from my answers,
+delete the sections I don't need, and show me the result. Point out anything unclear, contradictory, or
+missing that would block the build. Don't write any code yet.
 ```
 
-**Done when:** Claude has no open questions and `CLAUDE.md` has no brackets left.
+**Done when:** you've read `CLAUDE.md` and agree with it, Claude has no open questions, and no `[brackets]` are left.
 
 ---
 
 ## Phase 1: Accounts and tools
 
-**Goal:** every account exists **in the client's name**, with you invited as an admin.
+**Goal:** every account exists **in your organization's name** (not someone's personal account). If someone is helping you, invite them as an admin.
 
 **You do:**
 | Tool | Set up |
 |---|---|
-| GitHub | A **private** repo in the client's organization. Turn on branch protection for `main` |
-| Cloudflare | The client's account. Add the domain and move its DNS to Cloudflare. Subscribe to Workers Paid (about $5/month) |
+| GitHub | A **private** repo in your organization's account (the copy you made from this template). Turn on branch protection for `main` |
+| Cloudflare | Your organization's account. Add the domain and move its DNS to Cloudflare. Subscribe to Workers Paid (about $5/month) |
 | Cloudflare Zero Trust | Turn it on and pick a team name. The Free plan covers up to 50 staff |
-| Password manager | A shared vault for this client |
+| Password manager | A shared vault for this project |
 | Node.js 20+ and Claude Code | Installed on your computer |
 
 Then, in the project folder:
@@ -68,9 +74,9 @@ npx wrangler login
 ```bash
 npx wrangler whoami
 ```
-**`whoami` must show the client's Cloudflare account.** Check it again before every remote command.
+**`whoami` must show your organization's Cloudflare account.** Check it again before every remote command.
 
-**Done when:** the repo exists on GitHub, and `wrangler whoami` shows the client's account.
+**Done when:** the repo exists on GitHub, and `wrangler whoami` shows your organization's account.
 
 ---
 
@@ -126,7 +132,7 @@ Run tests, start the app, tell me what to click.
 
 ## Phase 4: Core records
 
-**Goal:** staff can manage the client's records. Do **one record type per prompt**, in this order, and only the
+**Goal:** staff can manage your records. Do **one record type per prompt**, in this order, and only the
 ones listed in `CLAUDE.md`:
 1. Contacts (people and organizations): addresses, phones, emails, notes, photo
 2. Relationships (person ↔ organization, household, referred by)
@@ -151,7 +157,7 @@ Run tests, start the app, tell me what to click.
 
 ## Phase 5: Importing existing data
 
-**Goal:** the client's existing contacts come in safely.
+**Goal:** your existing contacts come in safely.
 
 **Prompt:**
 ```
@@ -163,9 +169,9 @@ Phase 5: CSV import with preview. Restate the goal and files first.
 - Tests with a small sample CSV, including duplicates and bad rows.
 ```
 
-**You do:** export the client's real data and try it **locally first**. Never commit the real CSV; add it to `.gitignore`.
+**You do:** export your real data and try it **locally first**. Never commit the real CSV; add it to `.gitignore`.
 
-**Done when:** the real export previews cleanly and the uncertain matches make sense to the client.
+**Done when:** the real export previews cleanly and the uncertain matches make sense to you.
 
 ---
 
@@ -185,7 +191,7 @@ Phase 6: portal. Restate the goal and files first.
 - Locally, sign-in codes are written to /outbox, not emailed.
 ```
 
-> **Sign-in codes need email.** If the client skips the Email module (Phase 7), use one of these instead:
+> **Sign-in codes need email.** If you skip the Email module (Phase 7), use one of these instead:
 > - **(a)** Set up only the transactional part of Phase 7.
 > - **(b)** Put the portal behind Cloudflare Access with One-time PIN, where Cloudflare sends the code, and match the Access email to the contact.
 
@@ -195,7 +201,7 @@ Phase 6: portal. Restate the goal and files first.
 
 ## Phase 7: Email *(optional)*
 
-**Goal:** the CRM sends receipts, updates and newsletters from the client's domain, without harming the client's
+**Goal:** the CRM sends receipts, updates and newsletters from your domain, without harming your
 regular email.
 
 **You do:**
@@ -203,9 +209,9 @@ regular email.
    Set the broadcast stream to use **your own** unsubscribe link.
 2. Sender domains:
    - the main domain, for transactional mail
-   - a **subdomain** such as `news.client.org`, for bulk mail. This protects the client's everyday email.
+   - a **subdomain** such as `news.client.org`, for bulk mail. This protects your everyday email.
 3. Add Postmark's DKIM and Return-Path DNS records in Cloudflare. Add a DMARC record. Check that the existing SPF still passes.
-4. **Apply for Postmark account approval early.** Until Postmark approves it, mail only goes to the client's own domain.
+4. **Apply for Postmark account approval early.** Until Postmark approves it, mail only goes to addresses at your own domain.
 
 **Prompt:**
 ```
@@ -221,7 +227,7 @@ Phase 7: email. Restate the goal and files first.
 - Tests: suppressed addresses are never sent to; dev never calls Postmark.
 ```
 
-**Done when:** a test email to the client's own domain arrives and the webhook marks it delivered.
+**Done when:** a test email to an address at your own domain arrives and the webhook marks it delivered.
 
 ---
 
@@ -231,7 +237,7 @@ Phase 7: email. Restate the goal and files first.
 
 **You do:**
 1. Create an app at developer.intuit.com. Use the sandbox keys first. Production keys need Intuit's app review.
-2. Agree the **mapping rules in writing** with the client's bookkeeper, then add them to `CLAUDE.md`:
+2. Agree the **mapping rules in writing** with your bookkeeper, then add them to `CLAUDE.md`:
    - What QuickBooks **Customers** are in the CRM (usually donors or clients).
    - What **Classes** mean (funds, programs, designations) and how to read their names.
    - **Which transaction types count:** for example, Sales Receipts add and Refund Receipts subtract.
@@ -243,7 +249,7 @@ Phase 7: email. Restate the goal and files first.
 ```
 Phase 8: QuickBooks, read-only. Restate the goal and files first.
 - OAuth connect + callback at /admin/qbo/callback; tokens encrypted at rest with TOKEN_ENCRYPTION_KEY.
-- The client is READ-ONLY by code: add a test that fails if any non-GET request to QuickBooks is possible.
+- The QuickBooks connection is READ-ONLY by code: add a test that fails if any non-GET request to QuickBooks is possible.
 - Sync on a cron (hourly), logging every run (start, end, counts, errors) in a sync_runs table.
 - Apply the mapping and exclusion rules in CLAUDE.md exactly; unit-test each rule.
 - A review screen to link QuickBooks customers to CRM contacts when the match isn't certain.
@@ -267,7 +273,7 @@ Print-ready (white background). Staff review and approve the batch before anythi
 Choose one role for Notion:
 - **Import source (most common):** export the Notion databases as CSV and bring them in with Phase 5. Notion keeps docs and meeting notes.
 - **Reference for Claude Code:** connect the Notion connector in Claude so it can read specs while it builds. No code is needed.
-- **Live sync:** avoid it, because two systems of record drift apart. If the client insists, sync one way only (Notion → CRM) on a cron.
+- **Live sync:** avoid it, because two systems of record drift apart. If you need it anyway, sync one way only (Notion → CRM) on a cron.
 
 **Prompt (import source):**
 ```
@@ -277,7 +283,7 @@ Phase 9: Notion import. Add a Notion-CSV preset to the Phase 5 importer that map
 
 ---
 
-## Phase 10: Extras *(only if the client already uses them)*
+## Phase 10: Extras *(only if you already use them)*
 
 | Tool | Pattern |
 |---|---|
@@ -285,7 +291,7 @@ Phase 9: Notion import. Add a Notion-CSV preset to the Phase 5 importer that map
 | Bank feed (e.g. Mercury) | Read-only links between bank transactions and records |
 | E-signature (e.g. OpenSign) | Generate the document, send the signing link, receive the completion webhook, save the signed PDF in R2 |
 | Google Drive | A folder where uploaded form files land |
-| Zapier | Leave the client's existing automations alone, and don't duplicate them |
+| Zapier | Leave your existing automations alone, and don't duplicate them |
 | WhatsApp | `wa.me` links for messages staff send by hand. No API needed |
 
 Prompt pattern: *"Phase 10: [tool]. Restate the goal and files first. Use the pattern in PLAYBOOK.md. Verify every
@@ -339,7 +345,7 @@ Check after the deploy:
 ## Phase 13: Handoff and upkeep
 
 - Keep `PROGRESS.md` current: date, phase, what changed, what's next.
-- The client owns every account. Remove or reduce your own access when the engagement ends.
+- Your organization owns every account. If someone helped you build it, remove or reduce their access when they're done.
 - **Monthly:** check for failed sync runs, bounces and suppressions, Cloudflare usage and dependency updates.
 - **Yearly:** rotate secrets. Nonprofits also run the statement batch in January.
 
@@ -362,5 +368,5 @@ Check after the deploy:
 | Cloudflare Zero Trust (up to 50 users) | $0 |
 | Postmark (about 10,000 emails) | ~$15 |
 | GitHub private repo | $0 |
-| QuickBooks / Notion | The client already pays for these |
+| QuickBooks / Notion | You likely already pay for these |
 | Domain | ~$1 (yearly cost spread across months) |
