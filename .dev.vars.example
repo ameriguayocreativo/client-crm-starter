@@ -1,0 +1,38 @@
+# Copy this file to .dev.vars and fill in values for local development:
+#   cp .dev.vars.example .dev.vars
+# .dev.vars is in .gitignore. Never commit it.
+# In production, set each secret with:  npx wrangler secret put NAME
+# Delete the sections for modules this project doesn't use.
+
+# --- Always ---
+# Turns on local-only behaviour. Never set this in production.
+APP_ENV=development
+# Which staff user you are when opening /admin locally (must exist in the users table).
+DEV_USER_EMAIL=admin@example.org
+PUBLIC_BASE_URL=http://localhost:8787
+
+# --- Staff sign-in (production only; leave empty locally) ---
+# e.g. clientname.cloudflareaccess.com and the /admin Access application's AUD tag.
+ACCESS_TEAM_DOMAIN=
+ACCESS_AUD=
+
+# --- Portal (optional) ---
+# Signs the portal login cookie. Make one with:  openssl rand -base64 48
+SESSION_SECRET=
+
+# --- Email / Postmark (optional; production only, local dev writes to /outbox) ---
+POSTMARK_SERVER_TOKEN=
+POSTMARK_WEBHOOK_USER=
+POSTMARK_WEBHOOK_PASSWORD=
+
+# --- QuickBooks Online (optional; read-only use) ---
+QBO_CLIENT_ID=
+QBO_CLIENT_SECRET=
+# Must match a Redirect URI in the Intuit app settings exactly.
+QBO_REDIRECT_URI=http://localhost:8787/admin/qbo/callback
+# Encrypts stored QuickBooks tokens. Make one with:  openssl rand -base64 32
+TOKEN_ENCRYPTION_KEY=
+
+# --- Extras (optional) ---
+DONORBOX_WEBHOOK_SECRET=
+STRIPE_WEBHOOK_SECRET=
